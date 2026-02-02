@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Portal | Master Your Skills</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Cairo:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 4rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .portal-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .portal-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .portal-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .portal-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, #a5a5a5 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .portal-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        body[dir="rtl"] .portal-card p {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .lang-switch {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 100;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-mesh"></div>
+
+    <div class="lang-switch">
+        <button id="lang-toggle-portal" class=" glass-btn" style="padding: 0.8rem 1.5rem; border-radius: 12px;">
+            <span id="lang-text">العربية</span>
+        </button>
+    </div>
+
+    <main id="app-container">
+        <div class="hero" style="margin-top: 6rem;">
+            <h1 id="main-title" style="font-size: 3.5rem; margin-bottom: 1rem;">Learning Portal</h1>
+            <p id="main-subtitle" style="font-size: 1.2rem; color: var(--text-secondary);">Select a subject to begin
+                your practice journey.</p>
+        </div>
+
+        <div class="portal-grid">
+            <a href="dsa.html" class="portal-card">
+                <div class="portal-icon">💻</div>
+                <h2 id="dsa-title">Data Structures</h2>
+                <p id="dsa-desc">Master Arrays, Stacks, Queues, and Trees with interactive quizzes.</p>
+            </a>
+
+            <a href="communication.html" class="portal-card">
+                <div class="portal-icon">🗣️</div>
+                <h2 id="comm-title">Communication Skills</h2>
+                <p id="comm-desc">Practice communication theories, English grammar, and soft skills.</p>
+            </a>
+        </div>
+        <footer style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+            <p style="font-size: 0.9rem; opacity: 0.7;">© خليها على الله</p>
+        </footer>
+    </main>
+
+    <script>
+        const langToggle = document.getElementById('lang-toggle-portal');
+        const langText = document.getElementById('lang-text');
+
+        const content = {
+            en: {
+                title: "Learning Portal",
+                subtitle: "Select a subject to begin your practice journey.",
+                dsaTitle: "Data Structures",
+                dsaDesc: "Master Arrays, Stacks, Queues, and Trees with interactive quizzes.",
+                commTitle: "Communication Skills",
+                commDesc: "Practice communication theories, English grammar, and soft skills.",
+                button: "العربية",
+                dir: "ltr"
+            },
+            ar: {
+                title: "بوابة التعلم",
+                subtitle: "اختر المادة لتبدأ رحلة التدريب والاختبار.",
+                dsaTitle: "هياكل البيانات",
+                dsaDesc: "أتقن المصفوفات، المكدسات، الطوابير، والأشجار عبر اختبارات تفاعلية.",
+                commTitle: "مهارات الاتصال",
+                commDesc: "تدرب على نظريات الاتصال، قواعد اللغة الإنجليزية، والمهارات الناعمة.",
+                button: "English",
+                dir: "rtl"
+            }
+        };
+
+        let currentLang = localStorage.getItem('lang') || 'en';
+
+        const updateUI = () => {
+            const c = content[currentLang];
+            document.getElementById('main-title').textContent = c.title;
+            document.getElementById('main-subtitle').textContent = c.subtitle;
+            document.getElementById('dsa-title').textContent = c.dsaTitle;
+            document.getElementById('dsa-desc').textContent = c.dsaDesc;
+            document.getElementById('comm-title').textContent = c.commTitle;
+            document.getElementById('comm-desc').textContent = c.commDesc;
+            langText.textContent = c.button;
+            document.body.setAttribute('dir', c.dir);
+        };
+
+        langToggle.addEventListener('click', () => {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            localStorage.setItem('lang', currentLang);
+            updateUI();
+        });
+
+        // Initial update
+        updateUI();
+    </script>
+</body>
+
+</html>
